@@ -45,4 +45,15 @@ Kubernetes または k8s (k + 8 文字 + s)、もしくは短縮形の「kube」
 
 [Kubernetes とは | k8s | Red Hat](https://www.redhat.com/ja/topics/containers/what-is-kubernetes)
 
+## Hugo
 
+静的サイトジェネレータ。
+go 製。
+
+マークダウンが使える個人 wiki 的な利用を検討している。
+
+### いい記事
+
+[静的サイトジェネレータ「Hugo」と技術文書公開向けテーマ「Docsy」でOSSサイトを作る | さくらのナレッジ](https://knowledge.sakura.ad.jp/22908/)
+
+全部載せで解説してくれている感がすごくいい。
