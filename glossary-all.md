@@ -57,3 +57,33 @@ go 製。
 [静的サイトジェネレータ「Hugo」と技術文書公開向けテーマ「Docsy」でOSSサイトを作る | さくらのナレッジ](https://knowledge.sakura.ad.jp/22908/)
 
 全部載せで解説してくれている感がすごくいい。
+
+## iptables
+
+ファイアウォール
+
+80 ポートを Jenkins デフォルトの 8080 ポートにリダイレクトするようにする。
+
+```
+sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
+```
+確認削除方法
+
+```
+# -n: ポート番号で表示
+# -L: リスト表示
+# --line-numbers: ルール番号表示
+$ sudo iptables -t nat -nL --line-numbers
+Chain PREROUTING (policy ACCEPT)
+num  target     prot opt source               destination
+1    DOCKER     all  --  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match dst-type LOCAL
+2    REDIRECT   tcp  --  0.0.0.0/0            0.0.0.0/0            tcp dpt:80 redir ports 8080
+
+# -D {Chain名} {ルール番号}: Chain 内のルール番号のルールを削除
+$ sudo iptables -t nat -D PREROUTING 2
+```
+
+- 公式
+  - `man iptables`
+- お役立ち
+  - [iptablesの設定方法 — さくらの VPS マニュアル](https://manual.sakura.ad.jp/vps/support/security/iptables.html)
