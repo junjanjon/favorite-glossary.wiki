@@ -87,3 +87,24 @@ $ sudo iptables -t nat -D PREROUTING 2
   - `man iptables`
 - お役立ち
   - [iptablesの設定方法 — さくらの VPS マニュアル](https://manual.sakura.ad.jp/vps/support/security/iptables.html)
+
+
+## GraphQL
+
+APIを便利にするやつ。
+元は facebook 内部で開発された。
+
+できること
+
+- 取得したいフィールドのみ取得できる。
+- 紐付いたデータを一気に取得できる。
+
+### 記事
+
+公式: [GraphQL | A query language for your API](https://graphql.org/)
+
+実際の例 facebook:[概要 - グラフAPI](https://developers.facebook.com/docs/graph-api/overview)
+
+入門: [Apollo ServerとPrismaではじめるGraphQL API開発入門](https://zenn.dev/eringiv3/books/a85174531fd56a)
+
+
